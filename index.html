@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Monitoramento — Suporte de TI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>📡 Painel de Monitoramento</h1>
+    <p>Serviços e equipamentos online, offline ou em alerta — de olho na infraestrutura.</p>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo">Resumo</h2>
+      <div class="dashboard">
+        <div class="card-numero"><strong id="total-itens">0</strong><span>Total monitorado</span></div>
+        <div class="card-numero online-numero"><strong id="total-online">0</strong><span>🟢 Online</span></div>
+        <div class="card-numero offline-numero"><strong id="total-offline">0</strong><span>🔴 Offline</span></div>
+        <div class="card-numero alerta-numero"><strong id="total-alerta">0</strong><span>🟠 Em alerta</span></div>
+      </div>
+      <div id="alerta-offline" class="alerta-offline" role="alert" hidden></div>
+      <div class="acoes-verificacao">
+        <button type="button" id="botao-verificar">🔄 Verificar agora</button>
+        <p id="ultima-verificacao" class="ultima-verificacao"></p>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Itens monitorados</h2>
+      <div class="filtros">
+        <div>
+          <label for="busca">Buscar</label>
+          <input id="busca" type="search" placeholder="Nome do servidor, impressora...">
+        </div>
+        <div>
+          <label for="filtro-status">Status</label>
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="online">🟢 Online</option>
+            <option value="offline">🔴 Offline</option>
+            <option value="alerta">🟠 Em alerta</option>
+          </select>
+        </div>
+      </div>
+      <p id="contador" class="contador"></p>
+      <div id="lista-itens" class="lista"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Cadastrar item monitorado</h2>
+      <form id="form-item">
+        <div class="grade">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" placeholder="Ex.: Servidor de arquivos" required>
+          </div>
+          <div>
+            <label for="tipo">Tipo</label>
+            <select id="tipo" required>
+              <option value="Servidor">Servidor</option>
+              <option value="Computador">Computador</option>
+              <option value="Impressora">Impressora</option>
+              <option value="Roteador">Roteador</option>
+              <option value="Sistema">Sistema</option>
+            </select>
+          </div>
+          <div>
+            <label for="endereco">Endereço / IP (fictício)</label>
+            <input id="endereco" type="text" placeholder="Ex.: 192.168.0.10">
+          </div>
+        </div>
+        <div class="acoes-formulario">
+          <button type="submit">➕ Adicionar ao monitoramento</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-historico">
+      <h2 id="titulo-historico">Histórico de eventos</h2>
+      <div id="lista-eventos" class="eventos"></div>
+      <div class="acoes-lista">
+        <button type="button" id="botao-restaurar" class="botao-secundario">Restaurar dados de exemplo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de estudo de suporte de TI — simulação com dados fictícios, guardados no navegador (localStorage).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
