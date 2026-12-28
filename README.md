@@ -1,5 +1,7 @@
 # 📡 Painel de Monitoramento
 
+![Tela do projeto](print-tela.png)
+
 ![Tela do projeto](docs/screenshot.svg)
 
 Painel que mostra serviços e equipamentos de TI **online, offline ou em alerta**, com histórico de eventos — do jeito que uma equipe de suporte acompanha a infraestrutura no dia a dia.
